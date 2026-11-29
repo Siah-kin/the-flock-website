@@ -12,8 +12,7 @@ words wait for all of them. data/loading.json lists, for each page:
 
 The page itself carries one small inline script that does the adding, and a <noscript> copy of the later
 style files for a visitor without JavaScript. Late style files go in before the page's own <style>, as they
-always sat before it, so the cascade stays the same. On a phone with data saver on, or on a 2G connection,
-the duck game scripts (GAME below) are left out.
+always sat before it, so the cascade stays the same.
 
 flockReady: three scripts (motion, duck play, game) start themselves once the page is parsed, after every other script
 has run. Loaded late they would start the moment they arrive, before the scripts they rely on, so the loading block
@@ -35,19 +34,22 @@ DATA = os.path.join(ROOT, 'data', 'loading.json')
 PAGES = ('index.html', 'about/index.html', 'how/index.html', 'now/index.html', 'privacy/index.html')
 ALL = PAGES + tuple('pt/' + p for p in PAGES)
 START, END = '<!-- loading:start -->', '<!-- loading:end -->'
+TSTART, TEND = '<!-- theme:start -->', '<!-- theme:end -->'
 # Style files the first screen needs, found by blocking each file in turn and comparing the first screen
 # (390 and 1280 px) with the full page. How and Privacy add the duck pill; How adds the circle.
 CRITICAL = {'nav.css', 'bonzi-footer.css', 'bonzi-design.css', 'motion.css'}
 CRITICAL_EXTRA = {'how/index.html': {'flock-duck-play.css', 'flock-circle.css'}, 'privacy/index.html': {'flock-duck-play.css'}}
-# The duck game: skipped when the connection is slow or data saver is on.
-GAME = r'/js/(flock-duck|flock-lines|flock-lines-pt|flock-events-\d|flock-game)\.js'
+
+REDIRECT = """<script>
+        /* A visitor who chose Portuguese, or whose browser is Portuguese, goes to the Portuguese page before anything else downloads (the rule of js/nav-loader.js, which stays the fallback). */
+        (function () { var l = location, s = null, r = document.referrer || ''; try { s = localStorage.getItem('flock-lang'); } catch (e) {} if ((s === 'pt' || (!s && (navigator.language || '').toLowerCase().indexOf('pt') === 0)) && r.indexOf(l.origin + '/pt/') !== 0) { try { localStorage.setItem('flock-lang', 'pt'); } catch (e) {} l.replace('/pt' + l.pathname + l.search + l.hash); } })();
+    </script>"""
+THEME = '<script>try{if(localStorage.getItem("bonzi_theme")==="dark")document.body.classList.add("dark-mode")}catch(e){}</script>'
 
 LOADER = """<script>
         /* Words first: once the first paint has happened and the page is parsed, the menu script and the later style files are added, then the other scripts. */
         (function () {
-            var d = document, L = %s, n = navigator.connection, started = 0;
-            var slow = !!(n && (n.saveData || /^(slow-)?2g$/.test(n.effectiveType || '')));
-            var game = new RegExp(%s);
+            var d = document, L = %s, started = 0;
             function addCss(done) {
                 var left = L.css.length, at = d.head.getElementsByTagName('style')[0] || null;
                 if (!left) return done();
@@ -62,9 +64,9 @@ LOADER = """<script>
             var queue = [], ran = false;
             window.flockReady = function (f) { if (ran) f(); else queue.push(f); };
             function addJs(list, done) {
-                var todo = list.filter(function (u) { return !(slow && game.test(u)); }), left = todo.length;
+                var left = list.length;
                 if (!left) return done && done();
-                todo.forEach(function (u) {
+                list.forEach(function (u) {
                     var s = d.createElement('script'); s.src = u; s.async = false;
                     s.onload = s.onerror = function () { if (--left === 0 && done) done(); };
                     d.body.appendChild(s);
@@ -122,13 +124,15 @@ def init():
     print('wrote data/loading.json for %d pages' % len(spec))
 
 
-def block(entry):
+def block(entry, page):
     pad = '    '
     lines = [START]
+    if not page.startswith('pt/'):
+        lines.append(pad + REDIRECT)
     lines += [pad + '<link rel="stylesheet" href="%s">' % u for u in entry['critical']]
     if entry['later']:
         lines.append(pad + '<noscript>' + ''.join('<link rel="stylesheet" href="%s">' % u for u in entry['later']) + '</noscript>')
-    lines.append(pad + LOADER % (json.dumps({'css': entry['later'], 'now': entry['now'], 'js': entry['js']}, separators=(',', ':')), json.dumps(GAME)))
+    lines.append(pad + LOADER % (json.dumps({'css': entry['later'], 'now': entry['now'], 'js': entry['js']}, separators=(',', ':'))))
     lines.append(pad + END)
     return '\n'.join(lines)
 
@@ -149,8 +153,11 @@ def build(page, entry):
         head = head[:first.start()] + '@@LOADING@@\n' + head[first.start():]
         for pat in removable:
             head = re.sub(pat, '', head, flags=re.S)
-    head = head.replace('@@LOADING@@', block(entry), 1)
-    return text[:a] + head + text[b:]
+    head = head.replace('@@LOADING@@', block(entry, page), 1)
+    text = text[:a] + head + text[b:]
+    # the saved dark theme is set as the body opens, so the page is never drawn light first
+    text = re.sub(r'\n?[ \t]*' + re.escape(TSTART) + r'.*?' + re.escape(TEND), '', text, flags=re.S)
+    return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n    ' + TSTART + THEME + TEND, text, count=1)
 
 
 def main():
