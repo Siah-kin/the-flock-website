@@ -14,6 +14,9 @@ The page itself carries one small inline script that does the adding, and a <nos
 style files for a visitor without JavaScript. Late style files go in before the page's own <style>, as they
 always sat before it, so the cascade stays the same.
 
+On a phone or browser with data saver on (navigator.connection.saveData), the duck game scripts (GAME below) are
+left out; every other visitor gets the game (owner, 29 Nov).
+
 flockReady: three scripts (motion, duck play, game) start themselves once the page is parsed, after every other script
 has run. Loaded late they would start the moment they arrive, before the scripts they rely on, so the loading block
 defines window.flockReady(fn), which runs fn after the last script of the page has loaded.
@@ -35,6 +38,8 @@ PAGES = ('index.html', 'about/index.html', 'how/index.html', 'now/index.html', '
 ALL = PAGES + tuple('pt/' + p for p in PAGES)
 START, END = '<!-- loading:start -->', '<!-- loading:end -->'
 TSTART, TEND = '<!-- theme:start -->', '<!-- theme:end -->'
+# The duck game scripts: left out when the visitor has data saver on.
+GAME = r'/js/(flock-duck|flock-lines|flock-lines-pt|flock-events-\d|flock-game)\.js'
 # Style files the first screen needs, found by blocking each file in turn and comparing the first screen
 # (390 and 1280 px) with the full page. How and Privacy add the duck pill; How adds the circle.
 CRITICAL = {'nav.css', 'bonzi-footer.css', 'bonzi-design.css', 'motion.css'}
@@ -49,7 +54,9 @@ THEME = '<script>try{if(localStorage.getItem("bonzi_theme")==="dark")document.bo
 LOADER = """<script>
         /* Words first: once the first paint has happened and the page is parsed, the menu script and the later style files are added, then the other scripts. */
         (function () {
-            var d = document, L = %s, started = 0;
+            var d = document, L = %s, c = navigator.connection, started = 0;
+            var skip = !!(c && c.saveData), game = new RegExp(%s);
+            if (skip) d.documentElement.classList.add('no-game');
             function addCss(done) {
                 var left = L.css.length, at = d.head.getElementsByTagName('style')[0] || null;
                 if (!left) return done();
@@ -64,9 +71,9 @@ LOADER = """<script>
             var queue = [], ran = false;
             window.flockReady = function (f) { if (ran) f(); else queue.push(f); };
             function addJs(list, done) {
-                var left = list.length;
+                var todo = list.filter(function (u) { return !(skip && game.test(u)); }), left = todo.length;
                 if (!left) return done && done();
-                list.forEach(function (u) {
+                todo.forEach(function (u) {
                     var s = d.createElement('script'); s.src = u; s.async = false;
                     s.onload = s.onerror = function () { if (--left === 0 && done) done(); };
                     d.body.appendChild(s);
@@ -132,7 +139,7 @@ def block(entry, page):
     lines += [pad + '<link rel="stylesheet" href="%s">' % u for u in entry['critical']]
     if entry['later']:
         lines.append(pad + '<noscript>' + ''.join('<link rel="stylesheet" href="%s">' % u for u in entry['later']) + '</noscript>')
-    lines.append(pad + LOADER % (json.dumps({'css': entry['later'], 'now': entry['now'], 'js': entry['js']}, separators=(',', ':'))))
+    lines.append(pad + LOADER % (json.dumps({'css': entry['later'], 'now': entry['now'], 'js': entry['js']}, separators=(',', ':')), json.dumps(GAME)))
     lines.append(pad + END)
     return '\n'.join(lines)
 

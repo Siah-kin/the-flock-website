@@ -30,7 +30,9 @@
     <script>
         /* Words first: once the first paint has happened and the page is parsed, the menu script and the later style files are added, then the other scripts. */
         (function () {
-            var d = document, L = {"css":["/css/flock-scenes.css?v=20261109scenes1","/css/flock-road.css?v=20261109road1"],"now":["/js/nav-loader.js?v=lean1"],"js":["/js/flock-motion.js?v=wf1","/js/flock-sound.js?v=20261109play3","/js/flock-duck.js?v=20261109game2","/js/flock-lines-pt.js?v=20261110fake2","/js/flock-events-1.js?v=20261109game2","/js/flock-events-2.js?v=20261109game2","/js/flock-events-3.js?v=20261109game2","/js/flock-events-4.js?v=20261109game2","/js/flock-events-5.js?v=20261110fake2","/js/flock-events-6.js?v=20261109game2","/js/flock-game.js?v=wf1","/js/flock-road.js?v=20261110hyg6"]}, started = 0;
+            var d = document, L = {"css":["/css/flock-scenes.css?v=20261109scenes1","/css/flock-road.css?v=20261109road1"],"now":["/js/nav-loader.js?v=lean1"],"js":["/js/flock-motion.js?v=wf1","/js/flock-sound.js?v=20261109play3","/js/flock-duck.js?v=20261109game2","/js/flock-lines-pt.js?v=20261110fake2","/js/flock-events-1.js?v=20261109game2","/js/flock-events-2.js?v=20261109game2","/js/flock-events-3.js?v=20261109game2","/js/flock-events-4.js?v=20261109game2","/js/flock-events-5.js?v=20261110fake2","/js/flock-events-6.js?v=20261109game2","/js/flock-game.js?v=wf1","/js/flock-road.js?v=20261110hyg6"]}, c = navigator.connection, started = 0;
+            var skip = !!(c && c.saveData), game = new RegExp("/js/(flock-duck|flock-lines|flock-lines-pt|flock-events-\\d|flock-game)\\.js");
+            if (skip) d.documentElement.classList.add('no-game');
             function addCss(done) {
                 var left = L.css.length, at = d.head.getElementsByTagName('style')[0] || null;
                 if (!left) return done();
@@ -45,9 +47,9 @@
             var queue = [], ran = false;
             window.flockReady = function (f) { if (ran) f(); else queue.push(f); };
             function addJs(list, done) {
-                var left = list.length;
+                var todo = list.filter(function (u) { return !(skip && game.test(u)); }), left = todo.length;
                 if (!left) return done && done();
-                list.forEach(function (u) {
+                todo.forEach(function (u) {
                     var s = d.createElement('script'); s.src = u; s.async = false;
                     s.onload = s.onerror = function () { if (--left === 0 && done) done(); };
                     d.body.appendChild(s);

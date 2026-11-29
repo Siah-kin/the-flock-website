@@ -47,6 +47,8 @@ body.dark-mode .pw-lead p { color: #C5D3E8; }
 .pw-cta { display: inline-block; margin-top: 26px; background: var(--sun); color: var(--navy); font-family: var(--display); font-weight: 600; font-size: 1.3rem; padding: 15px 32px; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 20px rgba(0, 0, 0, .28); }
 .pw-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .pw-sun { position: absolute; z-index: -1; width: 18vmin; height: 18vmin; max-width: 150px; max-height: 150px; border-radius: 50%; background: var(--sun); left: 12%; bottom: 150px; opacity: .95; }
+/* Data saver leaves the duck game out (the loading block adds html.no-game). The game hides this sun on its own, so without it the sun would float above the waves. */
+html.no-game .pw-end .pw-sun { display: none; }
 .pw-shore { fill: var(--navy); }  /* the navy band below, in either theme, so the sea meets it without a seam */
 .pw-sea { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 170px; display: block; }
 .pw-ducks { position: absolute; z-index: -1; right: 7%; bottom: 70px; width: min(320px, 56vw); height: auto; }

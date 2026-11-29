@@ -30,11 +30,13 @@
     <link rel="stylesheet" href="/css/bonzi-footer.css?v=lean1">
     <link rel="stylesheet" href="/css/bonzi-design.css?v=lean1">
     <link rel="stylesheet" href="/css/motion.css?v=20261109play3">
-    <noscript><link rel="stylesheet" href="/css/flock-scenes.css?v=20261109scenes1"><link rel="stylesheet" href="/css/flock-demos.css?v=20261109demos2"><link rel="stylesheet" href="/css/flock-painwall.css?v=20261110pt2"><link rel="stylesheet" href="/css/flock-loop.css?v=garden2"><link rel="stylesheet" href="/css/flock-pond.css?v=pond5"><link rel="stylesheet" href="/css/flock-week.css?v=20261109week1"><link rel="stylesheet" href="/css/flock-twoducks.css?v=fix1"></noscript>
+    <noscript><link rel="stylesheet" href="/css/flock-scenes.css?v=20261109scenes1"><link rel="stylesheet" href="/css/flock-demos.css?v=20261109demos2"><link rel="stylesheet" href="/css/flock-painwall.css?v=nogame1"><link rel="stylesheet" href="/css/flock-loop.css?v=garden2"><link rel="stylesheet" href="/css/flock-pond.css?v=pond5"><link rel="stylesheet" href="/css/flock-week.css?v=20261109week1"><link rel="stylesheet" href="/css/flock-twoducks.css?v=fix1"></noscript>
     <script>
         /* Words first: once the first paint has happened and the page is parsed, the menu script and the later style files are added, then the other scripts. */
         (function () {
-            var d = document, L = {"css":["/css/flock-scenes.css?v=20261109scenes1","/css/flock-demos.css?v=20261109demos2","/css/flock-painwall.css?v=20261110pt2","/css/flock-loop.css?v=garden2","/css/flock-pond.css?v=pond5","/css/flock-week.css?v=20261109week1","/css/flock-twoducks.css?v=fix1"],"now":["/js/nav-loader.js?v=lean1"],"js":["/js/flock-motion.js?v=wf1","/js/flock-loop.js?v=garden2","/js/flock-sound.js?v=20261109play3","/js/flock-demos.js?v=20261109play3","/js/flock-painwall.js?v=20261111painwall3","/js/flock-week.js?v=20261109week1","/js/flock-duck.js?v=20261109game2","/js/flock-lines.js?v=20261110fake2","/js/flock-events-1.js?v=20261109game2","/js/flock-events-2.js?v=20261109game2","/js/flock-events-3.js?v=20261109game2","/js/flock-events-4.js?v=20261109game2","/js/flock-events-5.js?v=20261110fake2","/js/flock-events-6.js?v=20261109game2","/js/flock-game.js?v=wf1"]}, started = 0;
+            var d = document, L = {"css":["/css/flock-scenes.css?v=20261109scenes1","/css/flock-demos.css?v=20261109demos2","/css/flock-painwall.css?v=nogame1","/css/flock-loop.css?v=garden2","/css/flock-pond.css?v=pond5","/css/flock-week.css?v=20261109week1","/css/flock-twoducks.css?v=fix1"],"now":["/js/nav-loader.js?v=lean1"],"js":["/js/flock-motion.js?v=wf1","/js/flock-loop.js?v=garden2","/js/flock-sound.js?v=20261109play3","/js/flock-demos.js?v=20261109play3","/js/flock-painwall.js?v=20261111painwall3","/js/flock-week.js?v=20261109week1","/js/flock-duck.js?v=20261109game2","/js/flock-lines.js?v=20261110fake2","/js/flock-events-1.js?v=20261109game2","/js/flock-events-2.js?v=20261109game2","/js/flock-events-3.js?v=20261109game2","/js/flock-events-4.js?v=20261109game2","/js/flock-events-5.js?v=20261110fake2","/js/flock-events-6.js?v=20261109game2","/js/flock-game.js?v=wf1"]}, c = navigator.connection, started = 0;
+            var skip = !!(c && c.saveData), game = new RegExp("/js/(flock-duck|flock-lines|flock-lines-pt|flock-events-\\d|flock-game)\\.js");
+            if (skip) d.documentElement.classList.add('no-game');
             function addCss(done) {
                 var left = L.css.length, at = d.head.getElementsByTagName('style')[0] || null;
                 if (!left) return done();
@@ -49,9 +51,9 @@
             var queue = [], ran = false;
             window.flockReady = function (f) { if (ran) f(); else queue.push(f); };
             function addJs(list, done) {
-                var left = list.length;
+                var todo = list.filter(function (u) { return !(skip && game.test(u)); }), left = todo.length;
                 if (!left) return done && done();
-                list.forEach(function (u) {
+                todo.forEach(function (u) {
                     var s = d.createElement('script'); s.src = u; s.async = false;
                     s.onload = s.onerror = function () { if (--left === 0 && done) done(); };
                     d.body.appendChild(s);
