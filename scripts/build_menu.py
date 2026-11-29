@@ -24,7 +24,7 @@ NOSCRIPT = ('<noscript><style>@media (max-width:1200px){.hamburger,.theme-toggle
             'align-items:center;gap:0 16px;padding:0 16px 4px;border-bottom:1px solid rgba(0,0,0,.08)}'
             '#mobile-menu-container .mobile-menu a{display:inline-flex;align-items:center;min-height:44px;'
             'border-bottom:0;padding:0 2px;font-size:16px}'
-            '#mobile-menu-container .mobile-menu a[target="_blank"]{min-height:36px;margin:4px 0;padding:0 14px;'
+            '#mobile-menu-container .mobile-menu a[target="_blank"]{min-height:44px;margin:4px 0;padding:0 14px;'
             'border-radius:6px;background:var(--purple);color:#fff;font-weight:750;font-size:14px}'
             '#mobile-menu-container .mobile-menu a:focus-visible{outline:3px solid var(--sun,#FED801);outline-offset:2px}}'
             '</style></noscript>')
