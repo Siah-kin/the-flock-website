@@ -53,15 +53,18 @@
         if (!navContainer || !menuContainer) return;
 
         try {
-            const _v = '20261111logo';
-            const dir = isPt ? '/includes/pt/' : '/includes/';
-            const [navRes, menuRes] = await Promise.all([
-                fetch(dir + 'nav.html?v=' + _v),
-                fetch(dir + 'mobile-menu.html?v=' + _v)
-            ]);
+            // scripts/build_menu.py writes the menu into each page; fetch it only for a page that has none.
+            if (!navContainer.querySelector('.nav-right')) {
+                const _v = '20261111logo';
+                const dir = isPt ? '/includes/pt/' : '/includes/';
+                const [navRes, menuRes] = await Promise.all([
+                    fetch(dir + 'nav.html?v=' + _v),
+                    fetch(dir + 'mobile-menu.html?v=' + _v)
+                ]);
 
-            navContainer.innerHTML = await navRes.text();
-            menuContainer.innerHTML = await menuRes.text();
+                navContainer.innerHTML = await navRes.text();
+                menuContainer.innerHTML = await menuRes.text();
+            }
 
             wireLanguageFlags();
             applyActiveState();
