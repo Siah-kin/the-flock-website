@@ -18,11 +18,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ('index.html', 'about/index.html', 'how/index.html', 'now/index.html', 'privacy/index.html')
 ALL = PAGES + tuple('pt/' + p for p in PAGES) + ('404.html',)
 SLOTS = (('nav-container', 'nav', 'nav.html'), ('mobile-menu-container', 'div', 'mobile-menu.html'))
-# Without JavaScript the phone menu button cannot open anything, so the menu shows as a row of links.
+# Without JavaScript the phone menu button cannot open anything, so the menu shows as a row of links under the logo.
 NOSCRIPT = ('<noscript><style>@media (max-width:1200px){.hamburger,.theme-toggle,.mobile-menu .mobile-lang{display:none}'
             '#mobile-menu-container .mobile-menu{display:flex;position:static;flex-direction:row;flex-wrap:wrap;'
-            'align-items:center;gap:0 20px;padding:4px 16px 8px}'
-            '#mobile-menu-container .mobile-menu a{border-bottom:0;padding:8px 0;font-size:16px}}</style></noscript>')
+            'align-items:center;gap:0 16px;padding:0 16px 4px;border-bottom:1px solid rgba(0,0,0,.08)}'
+            '#mobile-menu-container .mobile-menu a{display:inline-flex;align-items:center;min-height:44px;'
+            'border-bottom:0;padding:0 2px;font-size:16px}'
+            '#mobile-menu-container .mobile-menu a[target="_blank"]{min-height:36px;margin:4px 0;padding:0 14px;'
+            'border-radius:6px;background:var(--purple);color:#fff;font-weight:750;font-size:14px}'
+            '#mobile-menu-container .mobile-menu a:focus-visible{outline:3px solid var(--sun,#FED801);outline-offset:2px}}'
+            '</style></noscript>')
 
 
 def read(path):
@@ -36,6 +41,8 @@ def menu(page, filename):
     text = read(('includes/pt/' if pt else 'includes/') + filename)
     text = re.sub(r'[ \t]*<!--.*?-->\n?', '', text, flags=re.S).strip()
     if page == '404.html':
+        # The 404 page answers any missing address. Without JavaScript its flags lead to the home page of each
+        # language; with JavaScript js/nav-loader.js points them at the same address in the other language.
         base, key = '', None
     else:
         base = (page[3:] if pt else page)[:-len('index.html')]  # '' for home, 'how/' and so on
@@ -59,7 +66,10 @@ def menu(page, filename):
         if (lang == 'pt') == pt:
             tag = tag.replace('class="nav-flag"', 'class="nav-flag is-current" aria-current="true"')
         return tag
-    return re.sub(r'<a\b[^>]*class="nav-flag"[^>]*data-lang="(en|pt)"[^>]*>', flag, text)
+    text = re.sub(r'<a\b[^>]*class="nav-flag"[^>]*data-lang="(en|pt)"[^>]*>', flag, text)
+    # A closed phone menu is display:none, which already hides it from screen readers, and js/nav-loader.js sets
+    # aria-hidden when the menu opens or closes. Without JavaScript the menu is visible, so it must not say hidden.
+    return text.replace('<div class="mobile-menu" id="mobile-menu" aria-hidden="true">', '<div class="mobile-menu" id="mobile-menu">')
 
 
 def build(page):

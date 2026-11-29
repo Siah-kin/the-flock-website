@@ -1,5 +1,5 @@
 // Page weight and load timing through headless Chrome (DevTools protocol, no packages).
-// usage: node weigh.mjs <out.json> <profile: full|2g|3g|nojs> <url> [url...]
+// usage: node scripts/weigh_pages.mjs <out.json> <profile: full|2g|3g|nojs> <url> [url...]
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
