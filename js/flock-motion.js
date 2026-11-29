@@ -411,7 +411,8 @@
     function init() {
         if (doc.body.classList.contains('road-page')) road();
         // flock-sound.js is deferred after this file: build the control once it has run
-        if (doc.readyState === 'complete') toggle(); else doc.addEventListener('DOMContentLoaded', toggle, { once: true });
+        if (window.flockReady || doc.readyState === 'complete') toggle(); else doc.addEventListener('DOMContentLoaded', toggle, { once: true });
     }
-    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+    // flockReady (set by the loading block in each page) calls init once every script of the page has run
+    if (window.flockReady) window.flockReady(init); else if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

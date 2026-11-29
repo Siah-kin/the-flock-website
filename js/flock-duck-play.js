@@ -59,5 +59,5 @@
         F.ambient(button, { onchange: function (on) { if (!on) { if (button.classList.contains('duck-playing') && (F.paused || F.reduced)) settle(); else clear(); } } });
         document.addEventListener('visibilitychange', function () { if (document.hidden) clear(); });
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    if (window.flockReady) window.flockReady(init); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

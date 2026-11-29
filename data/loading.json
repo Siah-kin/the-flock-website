@@ -1,0 +1,302 @@
+{
+ "index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-demos.css?v=20261109demos2",
+   "/css/flock-painwall.css?v=20261110pt2",
+   "/css/flock-loop.css?v=garden2",
+   "/css/flock-pond.css?v=pond5",
+   "/css/flock-week.css?v=20261109week1",
+   "/css/flock-twoducks.css?v=fix1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-loop.js?v=garden2",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-demos.js?v=20261109play3",
+   "/js/flock-painwall.js?v=20261111painwall3",
+   "/js/flock-week.js?v=20261109week1",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "about/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-road.css?v=20261109road1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1",
+   "/js/flock-road.js?v=20261110hyg6"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "how/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3",
+   "/css/flock-duck-play.css?v=20261110hyg10",
+   "/css/flock-circle.css?v=circle6"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-twoducks.css?v=fix1",
+   "/css/flock-pond.css?v=pond5"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-circle.js?v=circle5",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck-play.js?v=wf1",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "now/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-road.css?v=20261109road1",
+   "/css/flock-demos.css?v=20261109demos2"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-demos.js?v=20261109play3",
+   "/js/flock-road.js?v=20261110hyg6",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "privacy/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3",
+   "/css/flock-duck-play.css?v=20261110hyg10"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck-play.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "pt/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-demos.css?v=20261109demos2",
+   "/css/flock-painwall.css?v=20261110pt2",
+   "/css/flock-loop.css?v=garden2",
+   "/css/flock-pond.css?v=pond5",
+   "/css/flock-week.css?v=20261109week1",
+   "/css/flock-twoducks.css?v=fix1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-loop.js?v=garden2",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-demos.js?v=20261109play3",
+   "/js/flock-painwall.js?v=20261111painwall3",
+   "/js/flock-week.js?v=20261109week1",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines-pt.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "pt/about/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-road.css?v=20261109road1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines-pt.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1",
+   "/js/flock-road.js?v=20261110hyg6"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "pt/how/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3",
+   "/css/flock-duck-play.css?v=20261110hyg10",
+   "/css/flock-circle.css?v=circle6"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-twoducks.css?v=fix1",
+   "/css/flock-pond.css?v=pond5"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-circle.js?v=circle5",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck-play.js?v=wf1",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines-pt.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "pt/now/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1",
+   "/css/flock-road.css?v=20261109road1",
+   "/css/flock-demos.css?v=20261109demos2"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-demos.js?v=20261109play3",
+   "/js/flock-road.js?v=20261110hyg6",
+   "/js/flock-duck.js?v=20261109game2",
+   "/js/flock-lines-pt.js?v=20261110fake2",
+   "/js/flock-events-1.js?v=20261109game2",
+   "/js/flock-events-2.js?v=20261109game2",
+   "/js/flock-events-3.js?v=20261109game2",
+   "/js/flock-events-4.js?v=20261109game2",
+   "/js/flock-events-5.js?v=20261110fake2",
+   "/js/flock-events-6.js?v=20261109game2",
+   "/js/flock-game.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ },
+ "pt/privacy/index.html": {
+  "critical": [
+   "/css/nav.css?v=20261110pt2",
+   "/css/bonzi-footer.css?v=lean1",
+   "/css/bonzi-design.css?v=lean1",
+   "/css/motion.css?v=20261109play3",
+   "/css/flock-duck-play.css?v=20261110hyg10"
+  ],
+  "later": [
+   "/css/flock-scenes.css?v=20261109scenes1"
+  ],
+  "js": [
+   "/js/flock-motion.js?v=wf1",
+   "/js/flock-sound.js?v=20261109play3",
+   "/js/flock-duck-play.js?v=wf1"
+  ],
+  "now": [
+   "/js/nav-loader.js?v=lean1"
+  ]
+ }
+}

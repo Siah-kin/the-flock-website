@@ -21,43 +21,56 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/assets/flock/favicon-duck-64.png?v=lean1" type="image/png">
+<!-- loading:start -->
     <link rel="stylesheet" href="/css/nav.css?v=20261110pt2">
     <link rel="stylesheet" href="/css/bonzi-footer.css?v=lean1">
     <link rel="stylesheet" href="/css/bonzi-design.css?v=lean1">
     <link rel="stylesheet" href="/css/motion.css?v=20261109play3">
-    <link rel="stylesheet" href="/css/flock-scenes.css?v=20261109scenes1">
-    <script src="/js/nav-loader.js?v=lean1" defer></script>
-    <script src="/js/flock-motion.js?v=20261113how2" defer></script>
-    <script src="/js/flock-loop.js?v=garden2" defer></script>
-    <script src="/js/flock-sound.js?v=20261109play3" defer></script>
-    <link rel="stylesheet" href="/css/flock-demos.css?v=20261109demos2">
-    <script src="/js/flock-demos.js?v=20261109play3" defer></script>
-    <link rel="stylesheet" href="/css/flock-painwall.css?v=20261110pt2">
-    <script src="/js/flock-painwall.js?v=20261111painwall3" defer></script>
-    <link rel="stylesheet" href="/css/flock-loop.css?v=garden2">
-    <link rel="stylesheet" href="/css/flock-pond.css?v=pond5">
-    <link rel="stylesheet" href="/css/flock-week.css?v=20261109week1">
-    <link rel="stylesheet" href="/css/flock-twoducks.css?v=fix1">
-    <script src="/js/flock-week.js?v=20261109week1" defer></script>
+    <noscript><link rel="stylesheet" href="/css/flock-scenes.css?v=20261109scenes1"><link rel="stylesheet" href="/css/flock-demos.css?v=20261109demos2"><link rel="stylesheet" href="/css/flock-painwall.css?v=20261110pt2"><link rel="stylesheet" href="/css/flock-loop.css?v=garden2"><link rel="stylesheet" href="/css/flock-pond.css?v=pond5"><link rel="stylesheet" href="/css/flock-week.css?v=20261109week1"><link rel="stylesheet" href="/css/flock-twoducks.css?v=fix1"></noscript>
     <script>
-        /* The duck game (nine scripts) starts once the page has loaded and the browser is idle, so it never competes with the first screen. They keep their order. */
+        /* Words first: once the first paint has happened and the page is parsed, the menu script and the later style files are added, then the other scripts. */
         (function () {
-            var list = [
-            "/js/flock-duck.js?v=20261109game2",
-            "/js/flock-lines-pt.js?v=20261110fake2",
-            "/js/flock-events-1.js?v=20261109game2",
-            "/js/flock-events-2.js?v=20261109game2",
-            "/js/flock-events-3.js?v=20261109game2",
-            "/js/flock-events-4.js?v=20261109game2",
-            "/js/flock-events-5.js?v=20261110fake2",
-            "/js/flock-events-6.js?v=20261109game2",
-            "/js/flock-game.js?v=20261110pt2"
-            ];
-            function go() { list.forEach(function (u) { var s = document.createElement('script'); s.src = u; s.async = false; document.body.appendChild(s); }); }
-            function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(go, { timeout: 2000 }); }
-            if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+            var d = document, L = {"css":["/css/flock-scenes.css?v=20261109scenes1","/css/flock-demos.css?v=20261109demos2","/css/flock-painwall.css?v=20261110pt2","/css/flock-loop.css?v=garden2","/css/flock-pond.css?v=pond5","/css/flock-week.css?v=20261109week1","/css/flock-twoducks.css?v=fix1"],"now":["/js/nav-loader.js?v=lean1"],"js":["/js/flock-motion.js?v=wf1","/js/flock-loop.js?v=garden2","/js/flock-sound.js?v=20261109play3","/js/flock-demos.js?v=20261109play3","/js/flock-painwall.js?v=20261111painwall3","/js/flock-week.js?v=20261109week1","/js/flock-duck.js?v=20261109game2","/js/flock-lines-pt.js?v=20261110fake2","/js/flock-events-1.js?v=20261109game2","/js/flock-events-2.js?v=20261109game2","/js/flock-events-3.js?v=20261109game2","/js/flock-events-4.js?v=20261109game2","/js/flock-events-5.js?v=20261110fake2","/js/flock-events-6.js?v=20261109game2","/js/flock-game.js?v=wf1"]}, n = navigator.connection, started = 0;
+            var slow = !!(n && (n.saveData || /^(slow-)?2g$/.test(n.effectiveType || '')));
+            var game = new RegExp("/js/(flock-duck|flock-lines|flock-lines-pt|flock-events-\\d|flock-game)\\.js");
+            function addCss(done) {
+                var left = L.css.length, at = d.head.getElementsByTagName('style')[0] || null;
+                if (!left) return done();
+                L.css.forEach(function (h) {
+                    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = h;
+                    l.onload = l.onerror = function () { if (--left === 0) done(); };
+                    d.head.insertBefore(l, at);
+                });
+            }
+            /* js/flock-motion.js, flock-duck-play.js and flock-game.js used to start when the page was parsed, after every
+               script had run. flockReady gives them the same moment: it calls them once the last script has loaded. */
+            var queue = [], ran = false;
+            window.flockReady = function (f) { if (ran) f(); else queue.push(f); };
+            function addJs(list, done) {
+                var todo = list.filter(function (u) { return !(slow && game.test(u)); }), left = todo.length;
+                if (!left) return done && done();
+                todo.forEach(function (u) {
+                    var s = d.createElement('script'); s.src = u; s.async = false;
+                    s.onload = s.onerror = function () { if (--left === 0 && done) done(); };
+                    d.body.appendChild(s);
+                });
+            }
+            function ready() { ran = true; queue.splice(0).forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } }); }
+            function go() {
+                if (started++) return;
+                function run() { addJs(L.now); addCss(function () { addJs(L.js, ready); }); }
+                if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run); else run();
+            }
+            var seen = false;
+            try {
+                new PerformanceObserver(function (list, o) {
+                    list.getEntries().forEach(function (e) { if (e.name === 'first-contentful-paint') { seen = true; o.disconnect(); setTimeout(go, 0); } });
+                }).observe({ type: 'paint', buffered: true });
+            } catch (e) {}
+            window.addEventListener('load', function () { setTimeout(go, seen ? 0 : 50); });
         })();
     </script>
+    <!-- loading:end -->
     <style>
         @font-face {
             font-family: "Fredoka";
@@ -300,7 +313,7 @@
     <span></span>
 </button>
 
-<a href="/pt/" class="active nav-logo" data-nav="intro"><img src="/assets/flock/logo-144.webp?v=20261111" alt="" class="nav-logo-img">The Flock</a>
+<a href="/pt/" class="active nav-logo" data-nav="intro"><img src="/assets/flock/logo-144.webp?v=20261111" alt="" class="nav-logo-img" loading="lazy" decoding="async">The Flock</a>
 
 <div class="nav-links">
     <a href="/pt/how/" class="nav-link" data-nav="how">Como usar o bot</a>
@@ -356,7 +369,7 @@
                 <figure>
                     <div class="tg" role="img" aria-label="The bot's History screen for a member named Ana: two requests marked useful by the team, and one post reviewed as Good">
                         <div class="msg">
-                            <picture class="scr"><source type="image/webp" srcset="/assets/flock/screens/history-480.webp?v=20261111 480w, /assets/flock/screens/history-960.webp?v=20261111 960w" sizes="(min-width: 768px) 426px, 84vw"><img src="/assets/flock/screens/history.jpg?v=20261104" width="1280" height="640" alt="" decoding="async"></picture>
+                            <picture class="scr"><source type="image/webp" srcset="/assets/flock/screens/history-480.webp?v=20261111 480w, /assets/flock/screens/history-960.webp?v=20261111 960w" sizes="(min-width: 768px) 426px, 84vw"><img src="/assets/flock/screens/history.jpg?v=20261104" width="1280" height="640" alt="" loading="lazy" decoding="async"></picture>
                             <div class="cap">
                                 <p><b>📜 History</b> · Ana</p>
                                 <p class="quiet">These are the saved entries for your bot account. Older points are a record of past activity, not a promise of anything in future.</p>
@@ -780,7 +793,7 @@
 
     <footer class="page-footer" aria-label="Rodapé do site">
         <div class="wrap">
-            <a class="brand" href="/pt/"><img src="/assets/flock/logo-144.webp?v=20261111" alt="" width="40" height="40"><span>The Flock</span></a>
+            <a class="brand" href="/pt/"><img src="/assets/flock/logo-144.webp?v=20261111" alt="" width="40" height="40" loading="lazy" decoding="async"><span>The Flock</span></a>
             <div class="links"><a href="/pt/privacy/">Seus dados</a><a href="https://t.me/Arctide_TheFlock_Bot" target="_blank" rel="noopener noreferrer">Abrir o bot</a></div>
         </div>
     </footer>
@@ -788,7 +801,7 @@
     <script>
     (function () {
         document.documentElement.classList.add('js');
-        document.addEventListener('DOMContentLoaded', function () {
+        (window.flockReady || function (f) { document.addEventListener('DOMContentLoaded', f); })(function () {
             // Ambient loops: the hero ducks (the fee scene and the demos are in js/flock-demos.js, the ponds are on About)
             if (!window.Flock) return;
             var hero = document.querySelector('.hero');

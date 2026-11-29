@@ -566,5 +566,5 @@
     window.__road = Object.assign(window.__road || {}, { root, game: stage, auto, st, slots, ev: C, startEv: id => { const d = evList().find(x => x.id === id); if (!d || (d.need || 0) > C.floats().length) return 'busy'; if (cur) endEv(); cur = { def: d, t0: stage.R, gs: [], s: {} }; d.start && d.start(C, cur.s); } });
     }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  if (window.flockReady) window.flockReady(mount); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

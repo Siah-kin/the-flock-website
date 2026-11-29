@@ -37,20 +37,21 @@ for (const url of urls) {
   const { browserContextId } = await send('Target.createBrowserContext');
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
-  const reqs = new Map(); let inflight = 0, lastNet = Date.now();
+  const reqs = new Map(); let inflight = 0, lastNet = Date.now(), t0 = null;
   const on = (m) => {
     if (m.sessionId !== s) return;
     const p = m.params;
     if (m.method === 'Network.requestWillBeSent') {
       if (p.request.url.startsWith('data:')) return;
       if (!reqs.has(p.requestId)) inflight++;
-      reqs.set(p.requestId, { url: p.request.url, type: p.type, bytes: 0 });
+      if (t0 === null) t0 = p.timestamp;
+      reqs.set(p.requestId, { url: p.request.url, type: p.type, bytes: 0, start: p.timestamp - t0, prio: p.request.initialPriority });
       lastNet = Date.now();
     }
     if (m.method === 'Network.responseReceived') { const r = reqs.get(p.requestId); if (r) { r.type = p.type; r.status = p.response.status; r.enc = p.response.headers['content-encoding'] || ''; } }
     if (m.method === 'Network.dataReceived') lastNet = Date.now();
     if (m.method === 'Network.loadingFinished' || m.method === 'Network.loadingFailed') {
-      const r = reqs.get(p.requestId); if (r && !r.done) { r.done = true; r.bytes = p.encodedDataLength || 0; r.failed = m.method === 'Network.loadingFailed'; inflight--; lastNet = Date.now(); }
+      const r = reqs.get(p.requestId); if (r && !r.done) { r.done = true; r.end = p.timestamp - t0; r.bytes = p.encodedDataLength || 0; r.failed = m.method === 'Network.loadingFailed'; inflight--; lastNet = Date.now(); }
     }
   };
   listeners.push(on);
@@ -66,14 +67,14 @@ for (const url of urls) {
   const ev = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true }, s)).result.value;
   const sum = () => { const a = [...reqs.values()]; const byType = {}; let bytes = 0; for (const r of a) { bytes += r.bytes; byType[r.type] ??= { n: 0, bytes: 0 }; byType[r.type].n++; byType[r.type].bytes += r.bytes; } return { requests: a.length, bytes, byType }; };
   const first = sum();
-  const timing = await ev(`(()=>{const f=performance.getEntriesByName('first-contentful-paint')[0];const n=performance.getEntriesByType('navigation')[0];return {fcpMs:f?Math.round(f.startTime):null,domContentLoadedMs:n?Math.round(n.domContentLoadedEventEnd):null,loadMs:n?Math.round(n.loadEventEnd):null,navMenuMs:window.__navAt?Math.round(window.__navAt):null}})()`);
+  const timing = await ev(`(()=>{const f=performance.getEntriesByName('first-contentful-paint')[0];const n=performance.getEntriesByType('navigation')[0];return {fcpMs:f?Math.round(f.startTime):null,lcpMs:(()=>{const l=performance.getEntriesByType('largest-contentful-paint');return l.length?Math.round(l[l.length-1].startTime):null})(),domContentLoadedMs:n?Math.round(n.domContentLoadedEventEnd):null,loadMs:n?Math.round(n.loadEventEnd):null,navMenuMs:window.__navAt?Math.round(window.__navAt):null}})()`);
   const page = await ev(`(()=>({textChars:document.body.innerText.length,menuLinks:document.querySelectorAll('#nav-container a, #mobile-menu-container a').length,links:document.querySelectorAll('a[href]').length,lang:document.documentElement.lang,height:document.documentElement.scrollHeight}))()`);
   let scrolled = null;
   if (profile === 'full') {
     const h = page.height; for (let y = 0; y <= h + 844; y += 500) { await ev(`window.scrollTo({top:${y},behavior:'instant'})`); await sleep(200); }
     await settle(2500, 30000); scrolled = sum();
   }
-  const all = [...reqs.values()].map((r) => ({ url: r.url, type: r.type, bytes: r.bytes, status: r.status, enc: r.enc, failed: !!r.failed, done: !!r.done }));
+  const all = [...reqs.values()].map((r) => ({ url: r.url, type: r.type, prio: r.prio, startS: +(r.start || 0).toFixed(2), endS: +(r.end || 0).toFixed(2), bytes: r.bytes, status: r.status, enc: r.enc, failed: !!r.failed, done: !!r.done }));
   results.push({ url, profile, settled, timing, page, first, scrolled, all });
   console.log(url, profile, JSON.stringify({ settled, ...timing, req: first.requests, kB: Math.round(first.bytes / 1000), scrolledKB: scrolled && Math.round(scrolled.bytes / 1000), scrolledReq: scrolled && scrolled.requests, menuLinks: page.menuLinks, chars: page.textChars }));
   listeners.splice(listeners.indexOf(on), 1);

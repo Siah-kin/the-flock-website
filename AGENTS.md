@@ -38,6 +38,10 @@ The home page quotes come from data/pain-wall.json. After editing the file, run 
 
 Pages link every stylesheet and script with a version value, such as /css/nav.css?v=20261110pt2. When you change one of those files, change its value in every page that links it, so visitors do not keep the old file. The menu files in includes/ use the version value in js/nav-loader.js.
 
+The menu in every page is written from includes/ by `python3 scripts/build_menu.py`; run it after editing includes/ and commit the result (`--check` tells you if a page is out of date).
+
+Words first on slow connections: each page's head holds a block between `<!-- loading:start -->` and `<!-- loading:end -->`, written from data/loading.json by `python3 scripts/build_loading.py`. Only the style files the first screen needs (`critical`) block the first paint; the other style files (`later`) and the scripts (`js`) are added after it, and a `<noscript>` copy of the later style files keeps the page styled without JavaScript. Never edit the block by hand. To add, remove or re-version a stylesheet or script, change data/loading.json and run the script; the version values of those files live there, not in the page. Add a style file to `critical` only when blocking it changes the first screen at 390 or 1280 px. Scripts that used to start at DOMContentLoaded use `window.flockReady(fn)`, which the block defines, so they start once every script of the page has loaded. `scripts/weigh_pages.mjs` measures page weight and first paint on a simulated 2G or 3G connection.
+
 ## Adding or moving a page
 
 A new page exists in English and in Portuguese. Each has one h1, a title, a description, a canonical link, the two language links and an image in assets/og/. Add both addresses to sitemap.xml and link the page from includes/nav.html and includes/mobile-menu.html, and from the two copies under includes/pt/. When you move a page, leave a redirect page at the old address, like the ones in faq/ and manual/.
